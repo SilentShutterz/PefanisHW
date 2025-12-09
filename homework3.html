@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 3 | Mr. Shutterz</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Calculator Styles */
+    .calculator-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .calculator {
+      width: 260px;
+      background: #1e1e1e;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #000;
+      color: #0f0;
+      font-size: 1.5em;
+      text-align: right;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    button.equals {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    button.equals:hover {
+      background: #ffdd33;
+    }
+
+    /* History panel animation */
+    .history {
+      position: relative;
+      width: 260px;
+      margin-top: 20px;
+      background: rgba(30, 30, 30, 0.95);
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.6s ease-out, opacity 0.6s ease-out;
+    }
+
+    .history.show {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    .history-content {
+      padding: 10px;
+      font-size: 0.9em;
+      overflow-y: auto;
+      max-height: 200px;
+    }
+
+    .toggle-history {
+      background: #444;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .toggle-history:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Mr. Shutterz | Web Programming</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="homework1.html">Homework 1</a></li>
+      <li><a href="homework2.html">Homework 2</a></li>
+      <li><a href="homework3.html" style="color:#ffcc00;">Homework 3</a></li>
+      <li><a href="homework4.html">Homework 4</a></li>
+      <li><a href="homework5.html">Homework 5</a></li>
+      <li><a href="homework6.html">Homework 6</a></li>
+      <li><a href="homework7.html">Homework 7</a></li>
+      <li><a href="homework8.html">Homework 8</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Homework 3</h2>
+    <p>Simple Calculator with Animation & Sound Effect</p>
+
+    <div class="calculator-container">
+      <div class="calculator">
+        <div id="display" class="display">0</div>
+        <div class="buttons">
+          <button onclick="clearDisplay()">AC</button>
+          <button onclick="backspace()">⌫</button>
+          <button onclick="appendToDisplay('%')">%</button>
+          <button onclick="appendToDisplay('/')">/</button>
+          <button onclick="appendToDisplay('7')">7</button>
+          <button onclick="appendToDisplay('8')">8</button>
+          <button onclick="appendToDisplay('9')">9</button>
+          <button onclick="appendToDisplay('*')">*</button>
+          <button onclick="appendToDisplay('4')">4</button>
+          <button onclick="appendToDisplay('5')">5</button>
+          <button onclick="appendToDisplay('6')">6</button>
+          <button onclick="appendToDisplay('-')">-</button>
+          <button onclick="appendToDisplay('1')">1</button>
+          <button onclick="appendToDisplay('2')">2</button>
+          <button onclick="appendToDisplay('3')">3</button>
+          <button onclick="appendToDisplay('+')">+</button>
+          <button onclick="appendToDisplay('0')">0</button>
+          <button onclick="appendToDisplay('.')">.</button>
+          <button class="equals" onclick="calculate()">=</button>
+        </div>
+      </div>
+
+      <button class="toggle-history" onclick="toggleHistory()">Show History</button>
+
+      <div id="history" class="history">
+        <div class="history-content" id="history-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Mr. Shutterz | Info & Web Programming</p>
+  </footer>
+
+  <audio id="hahaSound" src="https://www.myinstants.com/media/sounds/cartoon-laugh.mp3"></audio>
+
+  <script>
+    let expression = "";
+    const display = document.getElementById("display");
+    const historyPanel = document.getElementById("history");
+    const historyContent = document.getElementById("history-content");
+    const hahaSound = document.getElementById("hahaSound");
+
+    function appendToDisplay(value) {
+      if (display.textContent === "0") display.textContent = "";
+      display.textContent += value;
+      expression = display.textContent;
+    }
+
+    function clearDisplay() {
+      expression = "";
+      display.textContent = "0";
+    }
+
+    function backspace() {
+      expression = expression.slice(0, -1);
+      display.textContent = expression || "0";
+    }
+
+    function calculate() {
+      try {
+        const result = eval(expression);
+        if (isNaN(result) || result === undefined) return;
+
+        if (result === 69) hahaSound.play();
+
+        historyContent.innerHTML += `<div>${expression} = ${result}</div>`;
+        display.textContent = result;
+        expression = result.toString();
+      } catch {
+        display.textContent = "Error";
+      }
+    }
+
+    function toggleHistory() {
+      historyPanel.classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

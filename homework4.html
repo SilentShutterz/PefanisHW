@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 4 | Mr. Shutterz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <h1>Mr. Shutterz | Web Programming</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="homework1.html">Homework 1</a></li>
+      <li><a href="homework2.html">Homework 2</a></li>
+      <li><a href="homework3.html">Homework 3</a></li>
+      <li><a href="homework4.html" style="color:#ffcc00;">Homework 4</a></li>
+      <li><a href="homework5.html">Homework 5</a></li>
+      <li><a href="homework6.html">Homework 6</a></li>
+      <li><a href="homework7.html">Homework 7</a></li>
+      <li><a href="homework8.html">Homework 8</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Homework 4</h2>
+    <p>For this assignment, based on what you choose for the previous button, the next button will populate choices related to the choice you primarily made.</p>
+<h3>Location Selector</h3>
+
+<label for="state">State:</label>
+<select id="state">
+  <option value="">-- Select State --</option>
+  <option value="NY">New York</option>
+  <option value="NJ">New Jersey</option>
+  <option value="HI">Hawaii</option>
+</select>
+
+<br><br>
+
+<label for="city">City:</label>
+<select id="city" disabled>
+  <option value="">-- Select City --</option>
+</select>
+
+<br><br>
+
+<label for="county">County:</label>
+<select id="county" disabled>
+  <option value="">-- Select County --</option>
+</select>
+
+<br><br>
+
+<label for="village">Village:</label>
+<select id="village" disabled>
+  <option value="">-- Select Village --</option>
+</select>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Mr. Shutterz | Info & Web Programming</p>
+  </footer>
+
+  <script>
+  const data = {
+    NY: {
+      cities: {
+        Albany: {
+          counties: {
+            "Albany County": ["Colonie", "Loudonville", "Menands"]
+          }
+        },
+        Buffalo: {
+          counties: {
+            "Erie County": ["Kenmore", "Tonawanda", "Williamsville"]
+          }
+        },
+        Rochester: {
+          counties: {
+            "Monroe County": ["Pittsford", "Henrietta", "Greece"]
+          }
+        }
+      }
+    },
+
+    NJ: {
+      cities: {
+        Newark: {
+          counties: {
+            "Essex County": ["Ironbound", "Weequahic", "Forest Hill"]
+          }
+        },
+        JerseyCity: {
+          counties: {
+            "Hudson County": ["Greenville", "Journal Square", "Secaucus"]
+          }
+        },
+        Paterson: {
+          counties: {
+            "Passaic County": ["Totowa", "Haledon", "Prospect Park"]
+          }
+        }
+      }
+    },
+
+    HI: {
+      cities: {
+        Honolulu: {
+          counties: {
+            "Honolulu County": ["Waikiki", "Kaimuki", "Ala Moana"]
+          }
+        },
+        Hilo: {
+          counties: {
+            "Hawaii County": ["Waimea", "Pahoa", "Keaau"]
+          }
+        },
+        Kahului: {
+          counties: {
+            "Maui County": ["Lahaina", "Kihei", "Makawao"]
+          }
+        }
+      }
+    }
+  };
+
+  const stateSelect = document.getElementById("state");
+  const citySelect = document.getElementById("city");
+  const countySelect = document.getElementById("county");
+  const villageSelect = document.getElementById("village");
+
+  stateSelect.addEventListener("change", function () {
+    citySelect.innerHTML = `<option value="">-- Select City --</option>`;
+    countySelect.innerHTML = `<option value="">-- Select County --</option>`;
+    villageSelect.innerHTML = `<option value="">-- Select Village --</option>`;
+
+    citySelect.disabled = true;
+    countySelect.disabled = true;
+    villageSelect.disabled = true;
+
+    const state = this.value;
+    if (!state) return;
+
+    const cities = data[state].cities;
+    for (let city in cities) {
+      const opt = document.createElement("option");
+      opt.value = city;
+      opt.textContent = city.replace(/([A-Z])/g, " $1").trim();
+      citySelect.appendChild(opt);
+    }
+    citySelect.disabled = false;
+  });
+
+  citySelect.addEventListener("change", function () {
+    countySelect.innerHTML = `<option value="">-- Select County --</option>`;
+    villageSelect.innerHTML = `<option value="">-- Select Village --</option>`;
+    countySelect.disabled = true;
+    villageSelect.disabled = true;
+
+    const state = stateSelect.value;
+    const city = this.value;
+    if (!city) return;
+
+    const counties = data[state].cities[city].counties;
+    for (let county in counties) {
+      const opt = document.createElement("option");
+      opt.value = county;
+      opt.textContent = county;
+      countySelect.appendChild(opt);
+    }
+    countySelect.disabled = false;
+  });
+
+  countySelect.addEventListener("change", function () {
+    villageSelect.innerHTML = `<option value="">-- Select Village --</option>`;
+    villageSelect.disabled = true;
+
+    const state = stateSelect.value;
+    const city = citySelect.value;
+    const county = this.value;
+    if (!county) return;
+
+    const villages = data[state].cities[city].counties[county];
+    villages.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      villageSelect.appendChild(opt);
+    });
+    villageSelect.disabled = false;
+  });
+</script>
+
+
+</body>
+</html>

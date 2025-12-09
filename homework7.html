@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 7 | Mr. Shutterz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <h1>Mr. Shutterz | Web Programming</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="homework1.html">Homework 1</a></li>
+      <li><a href="homework2.html">Homework 2</a></li>
+      <li><a href="homework3.html">Homework 3</a></li>
+      <li><a href="homework4.html">Homework 4</a></li>
+      <li><a href="homework5.html">Homework 5</a></li>
+      <li><a href="homework6.html">Homework 6</a></li>
+      <li><a href="homework7.html" style="color:#ffcc00;">Homework 7</a></li>
+      <li><a href="homework8.html">Homework 8</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Homework 7</h2>
+    <p>In this assignment, the user types in a phrase, and the program outputs that same message, in reverse.</p>
+
+ <div class="container" style="background-color:#ffe6f2; padding:20px; margin-top:20px;">
+  <h3>Reverse a Phrase (Word by Word)<br></h3>
+
+  <input type="text" id="reverseInput" placeholder="Enter a phrase" 
+         style="width:80%; padding:10px; margin-bottom:10px;">
+
+  <button onclick="reverseWords()" 
+          style="padding:10px 20px; cursor:pointer;">
+    Reverse Phrase
+  </button>
+
+  <p id="reverseOutput" style="margin-top:15px; font-weight:bold;"></p>
+</div>
+
+<div class="container" style="background-color:#f2f2f2; padding:20px; margin-top:20px;">
+  <h3>History</h3>
+
+  <table id="historyTable" style="width:100%; border-collapse:collapse;">
+    <tr>
+      <th style="text-align:left; padding:8px; border-bottom:1px solid #ccc;">Input</th>
+      <th style="text-align:left; padding:8px; border-bottom:1px solid #ccc;">Output</th>
+    </tr>
+  </table>
+</div>
+
+<script>
+  function reverseWords() {
+    let input = document.getElementById("reverseInput").value;
+
+    let reversed = input.split(" ").reverse().join(" ");
+
+    document.getElementById("reverseOutput").innerText = reversed;
+  }
+
+   function reverseWords() {
+    let input = document.getElementById("reverseInput").value;
+
+    let reversed = input.split(" ").reverse().join(" ");
+
+    document.getElementById("reverseOutput").innerText = reversed;
+
+    addToHistory(input, reversed);
+  }
+
+  function addToHistory(input, output) {
+    let table = document.getElementById("historyTable");
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td style="padding:8px; border-bottom:1px solid #ddd;">${input}</td>
+      <td style="padding:8px; border-bottom:1px solid #ddd;">${output}</td>
+    `;
+
+    table.appendChild(row);
+  }
+</script>
+
+  <footer>
+    <p>&copy; 2025 Mr. Shutterz | Info & Web Programming</p>
+  </footer>
+</body>
+</html>

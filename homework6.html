@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 6 | Mr. Shutterz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <h1>Mr. Shutterz | Web Programming</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="homework1.html">Homework 1</a></li>
+      <li><a href="homework2.html">Homework 2</a></li>
+      <li><a href="homework3.html">Homework 3</a></li>
+      <li><a href="homework4.html">Homework 4</a></li>
+      <li><a href="homework5.html">Homework 5</a></li>
+      <li><a href="homework6.html" style="color:#ffcc00;">Homework 6</a></li>
+      <li><a href="homework7.html">Homework 7</a></li>
+      <li><a href="homework8.html">Homework 8</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Homework 6</h2>
+    <p>With this assignment, whatever word you put in the text box, the code will return the same string of characters, with the capital letters pushed to the front.</p>
+
+<div style="background-color: #d9f5d3; padding: 15px; margin-top: 20px; border-radius: 8px;">
+  <h3>Caps to Front<br><br></h3>
+
+  <label for="wordInput">Enter a word:</label>
+  <input type="text" id="wordInput">
+
+  <button onclick="showCapsToFront()">Convert</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+  function capsToFront(str) {
+    // regex: match uppercase letters, match lowercase letters separately
+    const caps = str.match(/[A-Z]/g) || [];
+    const lowers = str.match(/[a-z]/g) || [];
+    return caps.join('') + lowers.join('');
+  }
+
+  function showCapsToFront() {
+    const word = document.getElementById("wordInput").value;
+
+    if (word.trim() === "") {
+      document.getElementById("result").innerText = "Please enter a word.";
+      return;
+    }
+
+    const result = capsToFront(word);
+    document.getElementById("result").innerText = "Result: " + result;
+  }
+</script>
+
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Mr. Shutterz | Info & Web Programming</p>
+  </footer>
+</body>
+</html>

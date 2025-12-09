@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 1 | Mr. Shutterz</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4; /* light neutral background */
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+  background-color: #222;
+  padding: 1rem;
+
+  display: flex;
+  align-items: center;        /* keeps title and menu vertically aligned */
+  justify-content: space-between; /* puts title left and menu right */
+}
+
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      display: inline;
+      margin: 0 10px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .container {
+      margin: 40px auto;
+      max-width: 500px;
+    }
+
+    /* Calculator Styles */
+    .calculator-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .calculator {
+      width: 260px;
+      background: #1e1e1e;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #000;
+      color: #0f0;
+      font-size: 1.5em;
+      text-align: right;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: not-allowed;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    button.equals {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    button.equals:hover {
+      background: #ffdd33;
+    }
+
+    /* History panel */
+    .history {
+      position: relative;
+      width: 260px;
+      margin-top: 20px;
+      background: rgba(30, 30, 30, 0.95);
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    .history-content {
+      padding: 10px;
+      font-size: 0.9em;
+      overflow-y: auto;
+      max-height: 200px;
+    }
+
+    .toggle-history {
+      background: #444;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: not-allowed;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 15px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Mr. Shutterz | Web Programming</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="homework1.html" style="color:#ffcc00;">Homework 1</a></li>
+      <li><a href="homework2.html">Homework 2</a></li>
+      <li><a href="homework3.html">Homework 3</a></li>
+      <li><a href="homework4.html">Homework 4</a></li>
+      <li><a href="homework5.html">Homework 5</a></li>
+      <li><a href="homework6.html">Homework 6</a></li>
+      <li><a href="homework7.html">Homework 7</a></li>
+      <li><a href="homework8.html">Homework 8</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Homework 1: Simple Calculator</h2>
+    <p>Static version (no JavaScript functionality)</p>
+
+    <div class="calculator-container">
+      <div class="calculator">
+        <div class="display">0</div>
+        <div class="buttons">
+          <button>AC</button>
+          <button>⌫</button>
+          <button>%</button>
+          <button>/</button>
+          <button>7</button>
+          <button>8</button>
+          <button>9</button>
+          <button>*</button>
+          <button>4</button>
+          <button>5</button>
+          <button>6</button>
+          <button>-</button>
+          <button>1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>+</button>
+          <button>0</button>
+          <button>.</button>
+          <button class="equals">=</button>
+        </div>
+      </div>
+
+      <button class="toggle-history">Show History</button>
+
+      <div class="history">
+        <div class="history-content">
+          <div>8 + 2 = 10</div>
+          <div>9 - 3 = 6</div>
+          <div>7 × 7 = 49</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Mr. Shutterz | Info & Web Programming</p>
+  </footer>
+</body>
+</html>
